@@ -205,6 +205,7 @@ bash scripts/oneclick-setup.sh
 - **`api.example.com` 被通配符解析到别处**：检查 DNS 里是否有 `*.example.com` 的旧记录；Worker 自定义域名会创建精确记录，必要时手动处理旧通配记录。
 - **健康检查暂时 200 不到**：新证书可能还在签发，等 1–2 分钟再试 `curl https://api.example.com/healthz`。
 - **想看实际生成了什么**：查看 `.oneclick.wrangler.toml`（不要提交）；里面只有配置和 D1 ID，没有管理员令牌。
+- **同一 Cloudflare 账号已有同名 Worker/D1**：脚本会复用已有 D1 并部署到同名 Worker；如果想新建独立的一套，请先设置不同的 `WORKER_NAME` 和 `DB_NAME`。
 
 ---
 
