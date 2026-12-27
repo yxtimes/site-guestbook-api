@@ -1,0 +1,35 @@
+name = "site-guestbook-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+workers_dev = false
+
+# Custom domain route (uncomment and configure during production deployment)
+# routes = [
+#   { pattern = "api.example.com", custom_domain = true }
+# ]
+
+# D1 database binding (replace database_id with the real ID created by operations)
+[[d1_databases]]
+binding = "DB"
+database_name = "site-guestbook-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Non-secret defaults (secrets MUST be set via `wrangler secret put` or `.dev.vars`)
+PUBLIC_BASE_URL = "https://api.example.com"
+DEFAULT_ANONYMOUS_NAME = "匿名"
+MAX_AUTHOR_LENGTH = "24"
+MAX_CONTENT_LENGTH = "300"
+MAX_PENDING_PER_SITE = "200"
+RATE_LIMIT_SUBMIT_MAX = "5"
+RATE_LIMIT_SUBMIT_WINDOW_SECONDS = "600"
+RATE_LIMIT_LIKE_MAX = "30"
+RATE_LIMIT_LIKE_WINDOW_SECONDS = "60"
+RATE_LIMIT_REPORT_MAX = "10"
+RATE_LIMIT_REPORT_WINDOW_SECONDS = "600"
+DUPLICATE_WINDOW_SECONDS = "600"
+REPORT_DEDUP_WINDOW_SECONDS = "86400"
+REPORT_AUTO_PENDING_THRESHOLD = "5"
+BLOCK_CONTACT_INFO_DEFAULT = "true"
+PUBLIC_CACHE_MAX_AGE = "15"

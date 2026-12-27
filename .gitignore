@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars
+dist/
+coverage/
+*.log
+.DS_Store
+
+.deploy.toml
+.oneclick.wrangler.toml
+.secrets/
+__pycache__/
+*.pyc

@@ -1,0 +1,28 @@
+# Local development environment variables for `wrangler dev --local`.
+# Copy this file to `.dev.vars` and replace all placeholder values.
+# NEVER commit `.dev.vars` or put real secrets into source control.
+
+# [REQUIRED] High-entropy admin bearer token (e.g. `openssl rand -base64 32`)
+ADMIN_TOKEN="replace-with-local-dev-admin-token-at-least-32-chars"
+
+# [REQUIRED] High-entropy salt for one-way HMAC IP hashing (e.g. `openssl rand -hex 32`)
+IP_HASH_SALT="replace-with-local-dev-ip-hash-salt-at-least-32-chars"
+
+# [OPTIONAL] Feishu custom bot webhook URL; leave empty to disable notifications
+FEISHU_WEBHOOK_URL=""
+
+# [OPTIONAL] Feishu custom bot signing secret (only if signature check is enabled in Feishu)
+FEISHU_WEBHOOK_SECRET=""
+
+# [OPTIONAL] Cloudflare Turnstile keys; set BOTH to enable Turnstile verification
+TURNSTILE_SITE_KEY=""
+TURNSTILE_SECRET_KEY=""
+
+# [OPTIONAL] Comma-separated global blocked keywords (keep actual word list out of repo/docs)
+BLOCKED_WORDS=""
+
+# [OPTIONAL] Comma-separated extra origins allowed to access /v1/admin/* (default: same-origin only)
+ADMIN_ALLOWED_ORIGINS=""
+
+# [OPTIONAL] Public base URL used in Feishu notification admin links
+PUBLIC_BASE_URL="https://api.example.com"
